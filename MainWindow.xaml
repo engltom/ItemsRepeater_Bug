@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="ItemsRepeaterBug.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:ItemsRepeaterBug"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="ItemsRepeaterBug">
+
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <Grid HorizontalAlignment="Center" VerticalAlignment="Center" ColumnSpacing="0" RowSpacing="0">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        
+        <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Padding="0" Margin="6" Text="Items repeater with Move:" HorizontalAlignment="Center" HorizontalTextAlignment="Center" VerticalAlignment="Center" Width="Auto" Height="Auto" />
+        <Border Grid.Row="1" Grid.Column="0" Grid.RowSpan="2" BorderThickness="1" BorderBrush="{ThemeResource AccentControlElevationBorderBrush}" Padding="0" Margin="6" HorizontalAlignment="Left" VerticalAlignment="Center" Width="Auto" Height="Auto" >
+            <ItemsRepeater x:Name="MoveTestRepeater"  ItemsSource="{x:Bind TestStringMove, Mode=OneWay}" HorizontalAlignment="Center" VerticalAlignment="Center" Width="Auto" Height="Auto" >
+                <ItemsRepeater.Layout>
+                    <StackLayout Orientation="Vertical" Spacing="6" />
+                </ItemsRepeater.Layout>
+                <ItemsRepeater.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                        <TextBlock Text="{x:Bind}" Padding="0" Margin="0" HorizontalAlignment="Left" HorizontalTextAlignment="Left" VerticalAlignment="Center" Width="Auto" Height="Auto" />
+                    </DataTemplate>
+                </ItemsRepeater.ItemTemplate>
+            </ItemsRepeater>
+        </Border>
+        <TextBlock Grid.Row="1" Grid.Column="1" x:Name="MoveItem0Index" Padding="0" Margin="6" HorizontalAlignment="Left" HorizontalTextAlignment="Left" VerticalAlignment="Center" Width="Auto" Height="Auto" />
+        <TextBlock Grid.Row="2" Grid.Column="1" x:Name="MoveItem1Index" Padding="0" Margin="6" HorizontalAlignment="Left" HorizontalTextAlignment="Left" VerticalAlignment="Center" Width="Auto" Height="Auto" />
+
+        <TextBlock Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Padding="0" Margin="6, 12, 6, 6" Text="Items repeater with Remove and Add:" HorizontalAlignment="Center" HorizontalTextAlignment="Center" VerticalAlignment="Center" Width="Auto" Height="Auto" />
+        <Border Grid.Row="4" Grid.Column="0" Grid.RowSpan="2" BorderThickness="1" BorderBrush="{ThemeResource AccentControlElevationBorderBrush}" Padding="0" Margin="6" HorizontalAlignment="Left" VerticalAlignment="Center" Width="Auto" Height="Auto" >
+            <ItemsRepeater x:Name="RemoveAndAddTestRepeater"  ItemsSource="{x:Bind TestStringRemoveAndAdd, Mode=OneWay}" HorizontalAlignment="Center" VerticalAlignment="Center" Width="Auto" Height="Auto" >
+                <ItemsRepeater.Layout>
+                    <StackLayout Orientation="Vertical" Spacing="6" />
+                </ItemsRepeater.Layout>
+                <ItemsRepeater.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                        <TextBlock Text="{x:Bind}" Padding="0" Margin="0" HorizontalAlignment="Left" HorizontalTextAlignment="Left" VerticalAlignment="Center" Width="Auto" Height="Auto" />
+                    </DataTemplate>
+                </ItemsRepeater.ItemTemplate>
+            </ItemsRepeater>
+        </Border>
+        <TextBlock Grid.Row="4" Grid.Column="1" x:Name="RemoveAndAddItem0Index" Padding="0" Margin="6" HorizontalAlignment="Left" HorizontalTextAlignment="Left" VerticalAlignment="Center" Width="Auto" Height="Auto" />
+        <TextBlock Grid.Row="5" Grid.Column="1" x:Name="RemoveAndAddItem1Index" Padding="0" Margin="6" HorizontalAlignment="Left" HorizontalTextAlignment="Left" VerticalAlignment="Center" Width="Auto" Height="Auto" />
+
+        <Button Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="1" Padding="0" Margin="6, 12, 6, 6" x:Name="SwapButton" Content="Swap items 0 and 1" HorizontalAlignment="Center" HorizontalContentAlignment="Center" VerticalAlignment="Center" VerticalContentAlignment="Center" Width="Auto" Height="Auto" Click="Swap_Click" />
+        <Button Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="1" Padding="0" Margin="6, 12, 6, 6" Content="Force update" HorizontalAlignment="Center" HorizontalContentAlignment="Center" VerticalAlignment="Center" VerticalContentAlignment="Center" Width="Auto" Height="Auto" Click="Update_Click" />
+    </Grid>
+</Window>
